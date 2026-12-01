@@ -22,6 +22,8 @@ import WarrantyService from "./pages/WarrantyService";
 import Contact from "./pages/Contact";
 import PolicyPage from "./pages/PolicyPage";
 import SiteFooter from "./components/SiteFooter";
+import BookPublishing from "./pages/BookPublishing";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient();
 
@@ -48,11 +50,12 @@ const App = () => (
               <Route path="/installation-service" element={<InstallationService />} />
               <Route path="/warranty-service" element={<WarrantyService />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/book-publishing" element={<BookPublishing />} />
               <Route path="/privacy-policy" element={<PolicyPage policy="privacy" />} />
               <Route path="/terms-of-use" element={<PolicyPage policy="terms" />} />
               <Route path="/payment-policy" element={<PolicyPage policy="payment" />} />
-              <Route element={<ProtectedRoute />}>
-                {/* Add protected routes here in the future */}
+              <Route element={<ProtectedRoute requireAdmin />}>
+                <Route path="/admin" element={<AdminDashboard />} />
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>

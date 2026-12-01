@@ -1,10 +1,12 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const solutionLinks = [
   { label: "Web applications", to: "/web-applications" },
   { label: "Mobile apps", to: "/mobile-apps" },
   { label: "Enterprise software", to: "/enterprise-software" },
+  { label: "Book publishing", to: "/book-publishing" },
   { label: "IoT & hardware", to: "/iot-devices" },
 ];
 
@@ -21,15 +23,68 @@ const policyLinks = [
   { label: "Payment policy", to: "/payment-policy" },
 ];
 
-const SiteFooter = () => (
-  <footer className="relative mt-auto overflow-hidden border-t border-white/10 bg-slate-950/90 text-slate-300 backdrop-blur-2xl">
+export const MobileMenuFooter = () => {
+  const { userRole } = useAuth();
+
+  return (
+  <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
+    <div className="grid grid-cols-2 gap-5">
+      <nav aria-label="Company links">
+        <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Company</h2>
+        <ul className="space-y-2">
+          {[...companyLinks, ...(userRole === "admin" ? [{ label: "Admin dashboard", to: "/admin" }] : [])].map((item) => (
+            <li key={item.to}>
+              <Link className="text-sm text-slate-700 dark:text-slate-200" to={item.to}>{item.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Policy links">
+        <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Policies</h2>
+        <ul className="space-y-2">
+          {policyLinks.map((item) => (
+            <li key={item.to}>
+              <Link className="text-sm text-slate-700 dark:text-slate-200" to={item.to}>{item.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <Link
+      to="/contact"
+      className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 dark:text-blue-300"
+    >
+      Contact Fixmation
+      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+    </Link>
+    <address className="mt-3 flex flex-wrap gap-x-4 gap-y-2 not-italic text-xs text-slate-500 dark:text-slate-400">
+      <a href="mailto:info@fixmation.com">info@fixmation.com</a>
+      <a href="tel:+94715883884">+94 715 883 884</a>
+    </address>
+    <div className="mt-4 border-t border-slate-200 pt-3 text-center leading-5 dark:border-slate-800">
+      <p className="text-xs text-slate-600 dark:text-slate-400">
+        2025 - {new Date().getFullYear()} Fixmation (Pvt) Ltd. All rights reserved.
+      </p>
+      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-500">Reg No: PV00380185</p>
+    </div>
+  </div>
+  );
+};
+
+const SiteFooter = () => {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return null;
+
+  return (
+  <footer className="relative mt-auto hidden overflow-hidden border-t border-white/10 bg-slate-950/90 text-slate-300 backdrop-blur-2xl xl:block">
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-950/60 via-slate-950 to-slate-950" />
     <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center gap-3 text-white">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 font-bold">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 font-bold">
               F
+              <img src="/assets/brand/company-logo.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" />
             </span>
             <span>
               <span className="block font-semibold tracking-tight">Fixmation</span>
@@ -102,13 +157,15 @@ const SiteFooter = () => (
         </nav>
       </div>
 
-      <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs leading-6 text-slate-400">
-        <p>
-          2025 - {new Date().getFullYear()} Fixmation (Pvt) Ltd. All rights reserved. Reg No: PV00380185
+      <div className="mt-10 border-t border-white/10 pt-5 text-center leading-6">
+        <p className="text-xs text-slate-400">
+          2025 - {new Date().getFullYear()} Fixmation (Pvt) Ltd. All rights reserved.
         </p>
+        <p className="mt-1 text-[10px] text-slate-500">Reg No: PV00380185</p>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default SiteFooter;

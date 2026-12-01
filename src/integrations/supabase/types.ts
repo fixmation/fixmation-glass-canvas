@@ -9,7 +9,174 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      user_roles: {
+        Row: {
+          id: string
+          user_id: string
+          role: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          role: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          role?: string
+        }
+        Relationships: []
+      }
+      catalog_items: {
+        Row: {
+          id: string
+          kind: string
+          title: string
+          slug: string
+          description: string
+          category: string
+          route_path: string | null
+          icon_key: string
+          cover_image_url: string | null
+          price_amount: number | null
+          price_currency: string
+          status: string
+          sort_order: number
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          kind: string
+          title: string
+          slug: string
+          description?: string
+          category?: string
+          route_path?: string | null
+          icon_key?: string
+          cover_image_url?: string | null
+          price_amount?: number | null
+          price_currency?: string
+          status?: string
+          sort_order?: number
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          kind?: string
+          title?: string
+          slug?: string
+          description?: string
+          category?: string
+          route_path?: string | null
+          icon_key?: string
+          cover_image_url?: string | null
+          price_amount?: number | null
+          price_currency?: string
+          status?: string
+          sort_order?: number
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      media_assets: {
+        Row: {
+          id: string
+          title: string
+          alt_text: string
+          category: string
+          file_name: string
+          storage_path: string
+          public_url: string
+          content_type: string
+          size_bytes: number
+          created_by: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          alt_text?: string
+          category?: string
+          file_name: string
+          storage_path: string
+          public_url: string
+          content_type: string
+          size_bytes: number
+          created_by?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          alt_text?: string
+          category?: string
+          file_name?: string
+          storage_path?: string
+          public_url?: string
+          content_type?: string
+          size_bytes?: number
+          created_by?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      payment_records: {
+        Row: {
+          id: string
+          reference: string
+          customer_name: string
+          customer_email: string
+          description: string
+          amount: number
+          amount_paid: number
+          currency: string
+          status: string
+          due_date: string | null
+          notes: string
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          reference: string
+          customer_name: string
+          customer_email?: string
+          description?: string
+          amount: number
+          amount_paid?: number
+          currency?: string
+          status?: string
+          due_date?: string | null
+          notes?: string
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          reference?: string
+          customer_name?: string
+          customer_email?: string
+          description?: string
+          amount?: number
+          amount_paid?: number
+          currency?: string
+          status?: string
+          due_date?: string | null
+          notes?: string
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

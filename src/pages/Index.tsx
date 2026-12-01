@@ -1,6 +1,7 @@
 import {
   ArrowDown,
   ArrowRight,
+  BookOpen,
   Blocks,
   Building2,
   CircuitBoard,
@@ -13,29 +14,10 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import CategoryGrid from "@/components/CategoryGrid";
+import CompanySoftwareSection from "@/components/CompanySoftwareSection";
 import Header from "@/components/Header";
+import PublishedBooksSection from "@/components/PublishedBooksSection";
 import ServicesSection from "@/components/ServicesSection";
-
-const softwareItems = [
-  {
-    name: "Web Applications",
-    description: "Purpose-built web platforms that help teams serve customers and run operations.",
-    icon: Globe2,
-    link: "/web-applications",
-  },
-  {
-    name: "Mobile Apps",
-    description: "Thoughtful iOS and Android experiences designed around real user needs.",
-    icon: Smartphone,
-    link: "/mobile-apps",
-  },
-  {
-    name: "Enterprise Software",
-    description: "Integrated business systems shaped around your workflows and goals.",
-    icon: Building2,
-    link: "/enterprise-software",
-  },
-];
 
 const hardwareItems = [
   {
@@ -62,6 +44,7 @@ const capabilityHighlights = [
   { label: "Web platforms", shortLabel: "Web", icon: Globe2 },
   { label: "Mobile products", shortLabel: "Mobile", icon: Smartphone },
   { label: "Business systems", shortLabel: "Business", icon: Building2 },
+  { label: "Book publishing", shortLabel: "Books", icon: BookOpen },
   { label: "Connected devices", shortLabel: "IoT", icon: Cpu },
 ];
 
@@ -101,6 +84,11 @@ const Index = () => (
           className="absolute inset-0 bg-contain bg-top bg-no-repeat opacity-35 md:bg-cover"
           style={{ backgroundImage: "url('/lovable-uploads/a904247c-c86f-4be8-8e77-c61dccffe3b6.png')" }}
         />
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: "url('/assets/backgrounds/company-background.svg')" }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50/40 via-blue-50/75 to-blue-50 dark:from-slate-950/30 dark:via-indigo-950/70 dark:to-indigo-950" />
       </div>
 
@@ -109,7 +97,7 @@ const Index = () => (
           <div className="max-w-2xl">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-300/50 bg-blue-100/50 px-4 py-2 text-sm font-medium text-blue-800 dark:border-blue-300/20 dark:bg-blue-300/10 dark:text-blue-100 sm:mb-6">
               <span className="h-2 w-2 rounded-full bg-blue-500 dark:bg-cyan-300" />
-              Software &amp; connected systems
+              Software, publishing &amp; connected systems
             </p>
             <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-6xl dark:text-white">
               Technology that moves your business{" "}
@@ -164,7 +152,7 @@ const Index = () => (
                 </span>
               </div>
               <div className="relative">
-                <div className="mb-6 grid grid-cols-2 gap-3">
+                <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {capabilityHighlights.map((item) => (
                     <div
                       key={item.label}
@@ -192,7 +180,7 @@ const Index = () => (
 
       <section aria-label="Our focus" className="border-y border-white/50 bg-white/25 backdrop-blur-lg dark:border-white/10 dark:bg-slate-950/20">
         <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-slate-300/50 px-2 py-4 sm:px-6 sm:py-5 lg:px-8 dark:divide-white/10">
-          {["Software", "Business systems", "Hardware & IoT"].map((label) => (
+          {["Software", "Book publishing", "Hardware & IoT"].map((label) => (
             <p key={label} className="px-1 py-2 text-center text-xs font-semibold text-slate-700 sm:text-sm dark:text-slate-300">
               {label}
             </p>
@@ -201,7 +189,8 @@ const Index = () => (
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-        <CategoryGrid id="solutions" title="Solutions built for real work" items={softwareItems} />
+        <CompanySoftwareSection />
+        <PublishedBooksSection showAllLink />
         <CategoryGrid title="Hardware that connects ideas to the real world" items={hardwareItems} />
 
         <section className="mb-20">

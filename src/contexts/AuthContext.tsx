@@ -25,14 +25,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const fetchUserRole = async (userId: string) => {
         try {
             // The (supabase as any) cast is a workaround for stale Supabase types.
-            const { data, error } = await (supabase as any)
+            const { data, error } = await supabase
                 .from('user_roles')
                 .select('role')
                 .eq('user_id', userId);
 
             if (error) throw error;
 
-            if (data?.some((roleObj: { role: string }) => roleObj.role === 'admin')) {
+            if (data?.some((roleObj) => roleObj.role === 'admin')) {
                 setUserRole('admin');
             } else if (data && data.length > 0) {
                 setUserRole('user');
@@ -63,7 +63,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
-        setSessionData(session);
+        setLoading(true);
+        setSessionData(session).finally(() => setLoading(false));
       }
     );
 

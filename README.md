@@ -71,3 +71,18 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+
+## Brand assets
+
+- Replace `public/assets/brand/company-logo.svg` with the company logo (transparent SVG recommended). It is used in the site header and footer.
+- Replace `public/assets/backgrounds/company-background.svg` with wide company background artwork. The home page keeps its current circuit artwork beneath this layer.
+
+## Admin content dashboard
+
+The admin dashboard is available at `/admin` to authenticated users with the `admin` role. Before using it, link this project to its Supabase project and apply the database and storage setup:
+
+```sh
+supabase db push
+```
+
+The migration in `supabase/migrations/` creates the content catalogue, media library, manual payment records, and admin-only row/storage policies. Published software and book listings appear on the public home page. Payment records are for manual invoice tracking only; this project does not integrate an online payment gateway or store card details.

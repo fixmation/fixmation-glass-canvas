@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 export function UserNav() {
-  const { session } = useAuth();
+  const { session, userRole } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -23,6 +23,11 @@ export function UserNav() {
     <div className="flex items-center gap-4">
       {session ? (
         <>
+          {userRole === 'admin' && (
+            <Button asChild variant="outline">
+              <Link to="/admin">Admin dashboard</Link>
+            </Button>
+          )}
           <span className="hidden sm:inline-block text-sm font-medium text-gray-700 dark:text-gray-200">
             {session.user.email}
           </span>

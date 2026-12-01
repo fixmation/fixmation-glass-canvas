@@ -3,8 +3,12 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Navigate, Outlet } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 
-const ProtectedRoute = () => {
-  const { session, loading } = useAuth();
+type ProtectedRouteProps = {
+  requireAdmin?: boolean;
+};
+
+const ProtectedRoute = ({ requireAdmin = false }: ProtectedRouteProps) => {
+  const { session, userRole, loading } = useAuth();
 
   if (loading) {
     return (
@@ -16,6 +20,10 @@ const ProtectedRoute = () => {
 
   if (!session) {
     return <Navigate to="/auth" replace />;
+  }
+
+  if (requireAdmin && userRole !== 'admin') {
+    return <Navigate to="/" replace />;
   }
 
   return <Outlet />;
