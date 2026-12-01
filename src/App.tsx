@@ -20,6 +20,8 @@ import MobileProject from "./pages/MobileProject";
 import InstallationService from "./pages/InstallationService";
 import WarrantyService from "./pages/WarrantyService";
 import Contact from "./pages/Contact";
+import PolicyPage from "./pages/PolicyPage";
+import SiteFooter from "./components/SiteFooter";
 
 const queryClient = new QueryClient();
 
@@ -30,27 +32,32 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/web-applications" element={<WebApplications />} />
-            <Route path="/mobile-apps" element={<MobileApps />} />
-            <Route path="/enterprise-software" element={<EnterpriseSoftware />} />
-            <Route path="/iot-devices" element={<IoTDevices />} />
-            <Route path="/microcontroller-kits" element={<MicrocontrollerKits />} />
-            <Route path="/custom-electronics" element={<CustomElectronics />} />
-            <Route path="/product-kits" element={<ProductKits />} />
-            <Route path="/update-password" element={<UpdatePassword />} />
-            <Route path="/mobile-apps/start-project" element={<MobileProject />} />
-            <Route path="/installation-service" element={<InstallationService />} />
-            <Route path="/warranty-service" element={<WarrantyService />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route element={<ProtectedRoute />}>
-              {/* Add protected routes here in the future */}
-            </Route>
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <div className="flex min-h-screen flex-col">
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth" element={<Auth />} />
+              <Route path="/web-applications" element={<WebApplications />} />
+              <Route path="/mobile-apps" element={<MobileApps />} />
+              <Route path="/enterprise-software" element={<EnterpriseSoftware />} />
+              <Route path="/iot-devices" element={<IoTDevices />} />
+              <Route path="/microcontroller-kits" element={<MicrocontrollerKits />} />
+              <Route path="/custom-electronics" element={<CustomElectronics />} />
+              <Route path="/product-kits" element={<ProductKits />} />
+              <Route path="/update-password" element={<UpdatePassword />} />
+              <Route path="/mobile-apps/start-project" element={<MobileProject />} />
+              <Route path="/installation-service" element={<InstallationService />} />
+              <Route path="/warranty-service" element={<WarrantyService />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<PolicyPage policy="privacy" />} />
+              <Route path="/terms-of-use" element={<PolicyPage policy="terms" />} />
+              <Route path="/payment-policy" element={<PolicyPage policy="payment" />} />
+              <Route element={<ProtectedRoute />}>
+                {/* Add protected routes here in the future */}
+              </Route>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <SiteFooter />
+          </div>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

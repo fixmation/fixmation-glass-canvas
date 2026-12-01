@@ -1,6 +1,5 @@
 
 import React from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Wrench, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -21,22 +20,30 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section className="mb-16">
-      <h2 className="text-3xl font-bold mb-10 text-center text-gray-900 dark:text-white drop-shadow-md">
-        Our Services
-      </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section className="mb-14 sm:mb-20">
+      <div className="mb-8 text-center">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:text-blue-300">
+          Beyond the build
+        </p>
+        <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+          Support for the whole lifecycle
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {services.map((service) => (
-          <Link to={service.link} key={service.title} className="block h-full">
-            <Card className="glass h-full text-gray-800 dark:text-white hover:bg-white/30 dark:hover:bg-white/10 transition-all duration-300 transform hover:-translate-y-1">
-              <CardHeader className="flex flex-row items-center gap-4">
-                <service.icon className="w-10 h-10 text-blue-500 dark:text-blue-400" />
-                <CardTitle className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-800 dark:text-white/80">{service.description}</p>
-              </CardContent>
-            </Card>
+          <Link
+            to={service.link}
+            key={service.title}
+            className="glass group flex items-start gap-5 rounded-2xl border border-white/40 p-6 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl dark:border-white/10"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-200/60 bg-blue-100/60 text-blue-700 dark:border-blue-300/10 dark:bg-blue-950/60 dark:text-blue-300">
+              <service.icon aria-hidden="true" className="h-6 w-6" />
+            </span>
+            <span>
+              <span className="block text-lg font-semibold text-slate-950 dark:text-white">{service.title}</span>
+              <span className="mt-2 block leading-7 text-slate-600 dark:text-slate-300">{service.description}</span>
+              <span className="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-300">Learn about this service →</span>
+            </span>
           </Link>
         ))}
       </div>

@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import PageNavigation from "@/components/PageNavigation";
 import WhatsappFloatButton from "@/components/WhatsappFloatButton";
+import Header from "@/components/Header";
 
 type ContactFormInputs = {
   name: string;
@@ -58,6 +59,7 @@ const Contact = () => {
         }}
       />
       <div className="relative z-10">
+        <Header />
         <main className="max-w-3xl mx-auto px-4 py-10 lg:py-20 flex flex-col gap-10">
           {/* Navigation buttons */}
           <PageNavigation
