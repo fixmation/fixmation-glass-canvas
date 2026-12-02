@@ -1,7 +1,7 @@
 # Company background
 
-The previous background artwork has been removed. The home page and service pages now load this transparent placeholder, so the existing glassmorphism and gradient colors show until you add your artwork.
+The previous background artwork has been removed. The home page and service pages now load this transparent PNG placeholder, so the existing glassmorphism and gradient colors show until you add your artwork.
 
-**Background file path:** `public/assets/backgrounds/company-background.svg`
+**Background file path:** `public/assets/backgrounds/company-background.png`
 
-In Windows Explorer, open the repository's `public\assets\backgrounds\` folder and replace `company-background.svg` with your wide background artwork. Keep the same filename. If using a raster format such as JPG or PNG, update the `/assets/backgrounds/company-background.svg` references in `src/pages/` to the new filename.
+In GIMP, export your wide background artwork as a PNG named `company-background.png`, then save it in the repository's `public\assets\backgrounds\` folder, replacing the placeholder. The site already loads this path.

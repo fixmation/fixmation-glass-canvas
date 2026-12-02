@@ -87,7 +87,7 @@ const SiteFooter = () => {
         <div>
           <Link to="/" className="inline-flex items-center gap-3 text-white">
             <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-              <img src="/assets/brand/company-logo.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full rounded-xl object-contain" />
+              <img src="/assets/brand/company-logo.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full rounded-xl object-contain" />
             </span>
             <span>
               <span className="block font-semibold tracking-tight">Fixmation</span>

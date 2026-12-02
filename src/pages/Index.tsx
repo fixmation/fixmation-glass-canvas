@@ -82,7 +82,7 @@ const Index = () => (
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem]">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: "url('/assets/backgrounds/company-background.svg')" }}
+          style={{ backgroundImage: "url('/assets/backgrounds/company-background.png')" }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50/40 via-blue-50/75 to-blue-50 dark:from-slate-950/30 dark:via-indigo-950/70 dark:to-indigo-950" />
@@ -137,7 +137,7 @@ const Index = () => (
             <div className="glass relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/40 p-4 shadow-xl sm:min-h-[24rem] sm:p-8 dark:border-white/10">
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-25 dark:opacity-20"
-                style={{ backgroundImage: "url('/assets/backgrounds/company-background.svg')" }}
+                style={{ backgroundImage: "url('/assets/backgrounds/company-background.png')" }}
                 aria-hidden="true"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-blue-100/50 dark:from-slate-900/40 dark:to-indigo-950/40" />

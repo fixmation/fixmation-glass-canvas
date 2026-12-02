@@ -74,8 +74,8 @@ Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-trick
 
 ## Brand assets
 
-- Replace `public/assets/brand/company-logo.svg` with the company logo (transparent SVG recommended). It is used in the site header and footer.
-- Replace `public/assets/backgrounds/company-background.svg` with wide company background artwork. The home page keeps its current circuit artwork beneath this layer.
+- Replace `public/assets/brand/company-logo.png` with the company logo (transparent PNG recommended). It is used in the site header and footer.
+- Replace `public/assets/backgrounds/company-background.png` with wide company background artwork. The previous background has been removed; the home page and service pages load this PNG path.
 
 ## Admin content dashboard
 

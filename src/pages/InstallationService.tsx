@@ -11,7 +11,7 @@ const InstallationService = () => {
       <div 
         className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-90 z-0 md:bg-cover"
         style={{
-          backgroundImage: `url('/assets/backgrounds/company-background.svg')`,
+          backgroundImage: `url('/assets/backgrounds/company-background.png')`,
           backgroundSize: 'contain',
         }}
       />
