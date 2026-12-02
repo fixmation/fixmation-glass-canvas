@@ -1,12 +1,13 @@
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
 import GlassCard from "./GlassCard";
 
 type NavigationItem = {
   title: string;
   path: string;
+  goBack?: boolean;
 };
 
 type PageNavigationProps = {
@@ -20,10 +21,30 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
   previousPage, 
   nextPage 
 }) => {
+  const navigate = useNavigate();
+
   return (
     <div className="flex justify-between items-center mb-8">
       <div className="flex-1">
         {previousPage && (
+          previousPage.goBack ? (
+            <button
+              type="button"
+              className="border-0 bg-transparent p-0 text-left"
+              aria-label="Go back"
+              onClick={() => {
+                if (window.history.length > 1) navigate(-1);
+                else navigate(previousPage.path);
+              }}
+            >
+              <GlassCard className="inline-flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200">
+                <ArrowLeft size={20} className="text-blue-400 dark:text-blue-300" />
+                <span className="text-gray-800 dark:text-white/95 font-medium">
+                  {previousPage.title}
+                </span>
+              </GlassCard>
+            </button>
+          ) : (
           <Link to={previousPage.path}>
             <GlassCard className="inline-flex items-center gap-2 px-4 py-2 hover:scale-105 transition-transform duration-200">
               <ArrowLeft size={20} className="text-blue-400 dark:text-blue-300" />
@@ -32,6 +53,7 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
               </span>
             </GlassCard>
           </Link>
+          )
         )}
       </div>
       

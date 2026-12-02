@@ -24,9 +24,10 @@ const formSchema = z.object({
 
 type LoginFormProps = {
   onForgotPassword: () => void;
+  adminOnly?: boolean;
 };
 
-export function LoginForm({ onForgotPassword }: LoginFormProps) {
+export function LoginForm({ onForgotPassword, adminOnly = false }: LoginFormProps) {
   const navigate = useNavigate();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -37,24 +38,52 @@ export function LoginForm({ onForgotPassword }: LoginFormProps) {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email: values.email,
       password: values.password,
     });
 
     if (error) {
       toast.error(error.message);
-    } else {
-      toast.success('Signed in successfully!');
-      navigate('/');
+      return;
     }
+
+    if (adminOnly) {
+      const { data: roles, error: roleError } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', data.user.id);
+
+      if (roleError) {
+        await supabase.auth.signOut();
+        toast.error(`Could not verify administrator access: ${roleError.message}`);
+        return;
+      }
+
+      if (!roles.some((role) => role.role === 'admin')) {
+        await supabase.auth.signOut();
+        toast.error('This account does not have administrator access.');
+        return;
+      }
+
+      toast.success('Administrator signed in successfully!');
+      navigate('/admin');
+      return;
+    }
+
+    toast.success('Signed in successfully!');
+    navigate('/');
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Sign In</CardTitle>
-        <CardDescription>Enter your credentials to access your account.</CardDescription>
+        <CardTitle>{adminOnly ? 'Admin Login' : 'Sign In'}</CardTitle>
+        <CardDescription>
+          {adminOnly
+            ? 'Sign in with an administrator account to manage the Fixmation website.'
+            : 'Enter your credentials to access your account.'}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -86,7 +115,11 @@ export function LoginForm({ onForgotPassword }: LoginFormProps) {
               )}
             />
             <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting ? 'Signing In...' : 'Sign In'}
+              {form.formState.isSubmitting
+                ? 'Signing In...'
+                : adminOnly
+                  ? 'Admin Log In'
+                  : 'Sign In'}
             </Button>
           </form>
         </Form>

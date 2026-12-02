@@ -40,10 +40,10 @@ const Contact = () => {
         description: "Thank you for contacting us! We'll get back to you soon.",
       });
       reset();
-    } catch (err: any) {
+    } catch (err: unknown) {
       toast({
         title: "Message Failed",
-        description: err?.message || "Something went wrong. Please try again later.",
+        description: err instanceof Error ? err.message : "Something went wrong. Please try again later.",
         variant: "destructive",
       });
     }
@@ -54,7 +54,7 @@ const Contact = () => {
       <div 
         className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-80 z-0 md:bg-cover"
         style={{
-          backgroundImage: `url('/lovable-uploads/a904247c-c86f-4be8-8e77-c61dccffe3b6.png')`,
+          backgroundImage: `url('/assets/backgrounds/company-background.svg')`,
           backgroundSize: 'contain',
         }}
       />
@@ -64,7 +64,7 @@ const Contact = () => {
           {/* Navigation buttons */}
           <PageNavigation
             currentPage="Contact Us"
-            previousPage={{ title: "Home", path: "/" }}
+            previousPage={{ title: "Back", path: "/", goBack: true }}
           />
           <section className="glass px-8 py-10 rounded-3xl w-full shadow-xl">
             <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight text-gray-900 dark:text-white drop-shadow-lg text-center">
@@ -143,20 +143,20 @@ const Contact = () => {
           <section className="glass p-6 rounded-2xl flex flex-col items-center gap-4 text-center shadow">
             <div className="flex items-center gap-2">
               <Mail className="w-6 h-6 text-blue-500 dark:text-blue-400" />
-              <span className="text-gray-900 dark:text-white font-medium">info@fixmation.com</span>
+              <a className="text-gray-900 dark:text-white font-medium" href="mailto:info@fixmation.online">info@fixmation.online</a>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-6 h-6 text-blue-500 dark:text-blue-400" />
               <span className="text-gray-900 dark:text-white font-medium">+94 715 883 884</span>
             </div>
             <div className="text-gray-800 dark:text-white/85 font-normal">
-              190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
+              32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
             </div>
             <div className="flex justify-center w-full mt-2">
               <iframe
-                title="Google Maps"
+                title="Google Maps location for Fixmation at 32 Mannar Road, Puttalam"
                 className="rounded-xl border-none w-full h-52 md:h-44"
-                src="https://maps.google.com/maps?width=400&amp;height=200&amp;hl=en&amp;q=190%20Mannar%20Road%2C%20Puttalam%2061300%2C%20Northwestern%20Province%2C%20Sri%20Lanka&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                src="https://maps.google.com/maps?width=400&amp;height=200&amp;hl=en&amp;q=32%20Mannar%20Road%2C%20Puttalam%2061300%2C%20Northwestern%20Province%2C%20Sri%20Lanka&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
                 allowFullScreen
                 loading="lazy"
               />

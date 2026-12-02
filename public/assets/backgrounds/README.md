@@ -1,3 +1,7 @@
 # Company background
 
-Replace `company-background.svg` with the company background artwork. The homepage loads this file as a decorative overlay while retaining its current circuit artwork underneath. Keep the same filename and use a wide, transparent SVG or convert the homepage reference in `src/pages/Index.tsx` to your chosen raster image.
+The previous background artwork has been removed. The home page and service pages now load this transparent placeholder, so the existing glassmorphism and gradient colors show until you add your artwork.
+
+**Background file path:** `public/assets/backgrounds/company-background.svg`
+
+In Windows Explorer, open the repository's `public\assets\backgrounds\` folder and replace `company-background.svg` with your wide background artwork. Keep the same filename. If using a raster format such as JPG or PNG, update the `/assets/backgrounds/company-background.svg` references in `src/pages/` to the new filename.

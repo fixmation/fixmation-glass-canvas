@@ -22,7 +22,12 @@ const formSchema = z.object({
   adminSecret: z.string().min(1, 'Admin secret is required.'),
 });
 
-export function AdminSignupForm() {
+type AdminSignupFormProps = {
+  onAdminCreated: () => void;
+  onSwitchToLogin: () => void;
+};
+
+export function AdminSignupForm({ onAdminCreated, onSwitchToLogin }: AdminSignupFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -47,8 +52,9 @@ export function AdminSignupForm() {
       
       toast.success('Admin user created successfully! You can now sign in.');
       form.reset();
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to create admin user.');
+      onAdminCreated();
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Failed to create admin user.');
     }
   }
 
@@ -56,7 +62,9 @@ export function AdminSignupForm() {
     <Card>
       <CardHeader>
         <CardTitle>Admin Sign Up</CardTitle>
-        <CardDescription>Create a new administrator account.</CardDescription>
+        <CardDescription>
+          Create an administrator account. The secret key is configured privately in Supabase and is not included in this project.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -105,6 +113,12 @@ export function AdminSignupForm() {
             </Button>
           </form>
         </Form>
+        <p className="mt-4 text-center text-sm text-muted-foreground">
+          Already have an admin account?{' '}
+          <Button type="button" variant="link" className="h-auto p-0" onClick={onSwitchToLogin}>
+            Admin Log In
+          </Button>
+        </p>
       </CardContent>
     </Card>
   );

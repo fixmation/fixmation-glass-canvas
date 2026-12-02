@@ -41,7 +41,7 @@ const EnterpriseSoftware = () => {
       <div 
         className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-90 z-0 md:bg-cover"
         style={{
-          backgroundImage: `url('/lovable-uploads/a904247c-c86f-4be8-8e77-c61dccffe3b6.png')`,
+          backgroundImage: `url('/assets/backgrounds/company-background.svg')`,
           backgroundSize: 'contain',
         }}
       />

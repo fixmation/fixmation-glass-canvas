@@ -10,15 +10,15 @@ import SiteHeader from "@/components/SiteHeader";
 import { PasswordRecoveryForm } from '@/components/PasswordRecoveryForm';
 
 const Auth = () => {
-  const { session } = useAuth();
+  const { session, userRole, loading } = useAuth();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('signin');
+  const [activeTab, setActiveTab] = useState('admin-login');
 
   useEffect(() => {
-    if (session) {
-      navigate('/');
+    if (session && !loading) {
+      navigate(userRole === 'admin' ? '/admin' : '/', { replace: true });
     }
-  }, [session, navigate]);
+  }, [session, userRole, loading, navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
@@ -26,11 +26,15 @@ const Auth = () => {
       <div className="flex items-center justify-center py-12 px-4">
         <div className="w-full max-w-md">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
+              <TabsTrigger value="admin-login">Admin Login</TabsTrigger>
               <TabsTrigger value="signin">Sign In</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
-              <TabsTrigger value="admin-signup">Admin Sign Up</TabsTrigger>
+              <TabsTrigger value="admin-signup">Create Admin</TabsTrigger>
             </TabsList>
+            <TabsContent value="admin-login">
+              <LoginForm adminOnly onForgotPassword={() => setActiveTab('recovery')} />
+            </TabsContent>
             <TabsContent value="signin">
               <LoginForm onForgotPassword={() => setActiveTab('recovery')} />
             </TabsContent>
@@ -38,7 +42,10 @@ const Auth = () => {
               <SignupForm />
             </TabsContent>
             <TabsContent value="admin-signup">
-              <AdminSignupForm />
+              <AdminSignupForm
+                onAdminCreated={() => setActiveTab('admin-login')}
+                onSwitchToLogin={() => setActiveTab('admin-login')}
+              />
             </TabsContent>
             <TabsContent value="recovery">
               <PasswordRecoveryForm onBackToLogin={() => setActiveTab('signin')} />

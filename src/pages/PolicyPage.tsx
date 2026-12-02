@@ -43,7 +43,7 @@ const policies: Record<PolicyKey, PolicyContent> = {
       {
         heading: "Your choices and contacting us",
         paragraphs: [
-          "You can choose not to submit information through the website. For a request about personal information, contact info@fixmation.com. The process for access, correction, deletion, complaints, and any applicable legal rights should be confirmed for the jurisdictions in which the company operates.",
+          "You can choose not to submit information through the website. For a request about personal information, contact info@fixmation.online. The process for access, correction, deletion, complaints, and any applicable legal rights should be confirmed for the jurisdictions in which the company operates.",
         ],
       },
       {
@@ -93,7 +93,7 @@ const policies: Record<PolicyKey, PolicyContent> = {
       {
         heading: "Contact",
         paragraphs: [
-          "Questions about these terms can be sent to info@fixmation.com. These website terms do not replace a project-specific agreement.",
+          "Questions about these terms can be sent to info@fixmation.online. These website terms do not replace a project-specific agreement.",
         ],
       },
     ],
@@ -130,7 +130,7 @@ const policies: Record<PolicyKey, PolicyContent> = {
       {
         heading: "Contact",
         paragraphs: [
-          "For a payment or invoice question, contact info@fixmation.com and include the relevant quote or invoice reference. Do not send full card numbers, security codes, passwords, or other payment credentials by email or through a website enquiry form.",
+          "For a payment or invoice question, contact info@fixmation.online and include the relevant quote or invoice reference. Do not send full card numbers, security codes, passwords, or other payment credentials by email or through a website enquiry form.",
         ],
       },
     ],

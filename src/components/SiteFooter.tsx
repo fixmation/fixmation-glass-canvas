@@ -58,8 +58,12 @@ export const MobileMenuFooter = () => {
       <ArrowRight aria-hidden="true" className="h-4 w-4" />
     </Link>
     <address className="mt-3 flex flex-wrap gap-x-4 gap-y-2 not-italic text-xs text-slate-500 dark:text-slate-400">
-      <a href="mailto:info@fixmation.com">info@fixmation.com</a>
+      <a href="mailto:info@fixmation.online">info@fixmation.online</a>
       <a href="tel:+94715883884">+94 715 883 884</a>
+      <span className="flex items-start gap-1">
+        <MapPin aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0" />
+        32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
+      </span>
     </address>
     <div className="mt-4 border-t border-slate-200 pt-3 text-center leading-5 dark:border-slate-800">
       <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -82,9 +86,8 @@ const SiteFooter = () => {
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center gap-3 text-white">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 font-bold">
-              F
-              <img src="/assets/brand/company-logo.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" />
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
+              <img src="/assets/brand/company-logo.svg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full rounded-xl object-contain" />
             </span>
             <span>
               <span className="block font-semibold tracking-tight">Fixmation</span>
@@ -95,9 +98,9 @@ const SiteFooter = () => {
             Software, hardware, and technical services for teams turning ideas into practical solutions.
           </p>
           <address className="mt-5 space-y-3 not-italic text-sm text-slate-400">
-            <a className="flex items-center gap-2 transition-colors hover:text-white" href="mailto:info@fixmation.com">
+            <a className="flex items-center gap-2 transition-colors hover:text-white" href="mailto:info@fixmation.online">
               <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
-              info@fixmation.com
+              info@fixmation.online
             </a>
             <a className="flex items-center gap-2 transition-colors hover:text-white" href="tel:+94715883884">
               <Phone aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -105,7 +108,7 @@ const SiteFooter = () => {
             </a>
             <span className="flex items-start gap-2">
               <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-              190 Mannar Road, Puttalam 61300, Sri Lanka
+              32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
             </span>
           </address>
         </div>

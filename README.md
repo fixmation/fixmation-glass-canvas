@@ -86,3 +86,5 @@ supabase db push
 ```
 
 The migration in `supabase/migrations/` creates the content catalogue, media library, manual payment records, and admin-only row/storage policies. Published software and book listings appear on the public home page. Payment records are for manual invoice tracking only; this project does not integrate an online payment gateway or store card details.
+
+Admin registration checks a server-side Supabase Edge Function secret named `ADMIN_SECRET_KEY`. Choose a strong private value and configure it under **Supabase Dashboard → Edge Functions → Secrets** before using Create Admin. Deploy the `admin-signup` Edge Function after setting the secret. The key is not stored in the repository or available to provide here; never place it in frontend code. Admins sign in from the Admin Login tab at `/auth`.
