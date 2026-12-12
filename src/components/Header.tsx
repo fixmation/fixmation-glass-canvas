@@ -28,9 +28,12 @@ const Header = () => {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Fixmation home">
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-lg shadow-blue-600/20">
-            <img src="/assets/brand/company-logo.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full rounded-xl object-contain" />
-          </span>
+          <img
+            src="/assets/brand/company-logo.png"
+            alt=""
+            aria-hidden="true"
+            className="h-10 w-auto max-w-[9rem] shrink-0 object-contain"
+          />
           <span className="flex flex-col leading-tight">
             <span className="text-base font-bold tracking-tight text-slate-950 dark:text-white">Fixmation</span>
             <span className="text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-400">

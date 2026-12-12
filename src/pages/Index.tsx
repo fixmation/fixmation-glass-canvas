@@ -81,11 +81,10 @@ const Index = () => (
     <main>
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem]">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/assets/backgrounds/company-background.png')" }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-50/40 via-blue-50/75 to-blue-50 dark:from-slate-950/30 dark:via-indigo-950/70 dark:to-indigo-950" />
       </div>
 
       <section className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
@@ -135,11 +134,6 @@ const Index = () => (
           <div className="relative mx-auto hidden w-full max-w-xl lg:block">
             <div className="absolute -inset-3 rounded-[2rem] bg-blue-400/20 blur-2xl dark:bg-blue-500/10" />
             <div className="glass relative flex min-h-[20rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/40 p-4 shadow-xl sm:min-h-[24rem] sm:p-8 dark:border-white/10">
-              <div
-                className="absolute inset-0 bg-cover bg-center opacity-25 dark:opacity-20"
-                style={{ backgroundImage: "url('/assets/backgrounds/company-background.png')" }}
-                aria-hidden="true"
-              />
               <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-blue-100/50 dark:from-slate-900/40 dark:to-indigo-950/40" />
               <div className="relative flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <span className="text-sm font-medium text-slate-700 dark:text-slate-300">One team. Connected disciplines.</span>

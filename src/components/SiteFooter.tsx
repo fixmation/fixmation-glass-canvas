@@ -86,9 +86,12 @@ const SiteFooter = () => {
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="inline-flex items-center gap-3 text-white">
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-              <img src="/assets/brand/company-logo.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full rounded-xl object-contain" />
-            </span>
+            <img
+              src="/assets/brand/company-logo.png"
+              alt=""
+              aria-hidden="true"
+              className="h-10 w-auto max-w-[9rem] object-contain"
+            />
             <span>
               <span className="block font-semibold tracking-tight">Fixmation</span>
               <span className="block text-xs text-slate-400">Software &amp; connected systems</span>
