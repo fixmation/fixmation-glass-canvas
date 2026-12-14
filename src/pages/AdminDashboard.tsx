@@ -4,6 +4,8 @@ import {
   BookOpen,
   Check,
   CircleDollarSign,
+  Eye,
+  EyeOff,
   FileImage,
   Files,
   LayoutDashboard,
@@ -64,6 +66,9 @@ const AdminDashboard = () => {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [bookPublishingEnabled, setBookPublishingEnabled] = useState(false);
+  const [bookPublishingSettingError, setBookPublishingSettingError] = useState("");
+  const [savingBookPublishingVisibility, setSavingBookPublishingVisibility] = useState(false);
   const [catalogEditor, setCatalogEditor] = useState<{ kind: CatalogKind; item?: CatalogItem }>();
   const [paymentEditor, setPaymentEditor] = useState<PaymentRecord | null | undefined>();
   const [assetFilter, setAssetFilter] = useState("all");
@@ -72,16 +77,36 @@ const AdminDashboard = () => {
   const loadRecords = useCallback(async () => {
     setLoading(true);
     setLoadError("");
-    const [catalogResult, assetsResult, paymentsResult] = await Promise.all([
+    const [catalogResult, assetsResult, paymentsResult, publishingSettingResult] = await Promise.all([
       supabase.from("catalog_items").select("*").order("created_at", { ascending: false }),
       supabase.from("media_assets").select("*").order("created_at", { ascending: false }),
       supabase.from("payment_records").select("*").order("created_at", { ascending: false }),
+      supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "book_publishing_enabled")
+        .maybeSingle(),
     ]);
 
-    const errors = [catalogResult.error, assetsResult.error, paymentsResult.error].filter(Boolean);
+    const errors = [
+      catalogResult.error,
+      assetsResult.error,
+      paymentsResult.error,
+      publishingSettingResult.error,
+    ].filter(Boolean);
     if (catalogResult.data) setCatalog(catalogResult.data);
     if (assetsResult.data) setAssets(assetsResult.data);
     if (paymentsResult.data) setPayments(paymentsResult.data);
+    if (publishingSettingResult.error) {
+      setBookPublishingSettingError(publishingSettingResult.error.message);
+      setBookPublishingEnabled(false);
+    } else if (publishingSettingResult.data) {
+      setBookPublishingEnabled(publishingSettingResult.data.value);
+      setBookPublishingSettingError("");
+    } else {
+      setBookPublishingEnabled(false);
+      setBookPublishingSettingError("The setting is missing. Apply the publishing visibility migration.");
+    }
     if (errors.length > 0) {
       const message = errors.map((error) => error?.message).join("; ");
       setLoadError(message);
@@ -89,6 +114,33 @@ const AdminDashboard = () => {
     }
     setLoading(false);
   }, []);
+
+  const toggleBookPublishingVisibility = async () => {
+    if (bookPublishingSettingError) {
+      toast.error(`Publishing visibility is unavailable: ${bookPublishingSettingError}`);
+      return;
+    }
+
+    setSavingBookPublishingVisibility(true);
+    const { data, error } = await supabase
+      .from("site_settings")
+      .update({ value: !bookPublishingEnabled })
+      .eq("key", "book_publishing_enabled")
+      .select("value")
+      .maybeSingle();
+
+    if (error) {
+      toast.error(`Could not update publishing visibility: ${error.message}`);
+    } else if (!data) {
+      const message = "Publishing setting was not found. Apply the publishing visibility migration.";
+      setBookPublishingSettingError(message);
+      toast.error(message);
+    } else {
+      setBookPublishingEnabled(data.value);
+      toast.success(data.value ? "Book publishing section is now visible." : "Book publishing section is now hidden.");
+    }
+    setSavingBookPublishingVisibility(false);
+  };
 
   useEffect(() => {
     void loadRecords();
@@ -487,6 +539,39 @@ const AdminDashboard = () => {
             )}
 
             {(activeTab === "software" || activeTab === "books") && (
+              <>
+              {activeTab === "books" && (
+                <section className={`${panelClass} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
+                  <div>
+                    <h2 className="text-lg font-semibold text-slate-950 dark:text-white">Publishing section visibility</h2>
+                    <p className={`mt-1 ${mutedClass}`}>
+                      {bookPublishingEnabled
+                        ? "The Book publishing section is visible on the public website."
+                        : "The Book publishing section is hidden from the public website."}
+                    </p>
+                    {bookPublishingSettingError && (
+                      <p role="alert" className="mt-2 text-sm text-rose-700 dark:text-rose-300">
+                        Apply the publishing visibility migration to enable this control. {bookPublishingSettingError}
+                      </p>
+                    )}
+                  </div>
+                  <Button
+                    type="button"
+                    variant={bookPublishingEnabled ? "outline" : "default"}
+                    onClick={() => void toggleBookPublishingVisibility()}
+                    disabled={loading || savingBookPublishingVisibility || Boolean(bookPublishingSettingError)}
+                  >
+                    {bookPublishingEnabled
+                      ? <EyeOff aria-hidden="true" className="mr-2 h-4 w-4" />
+                      : <Eye aria-hidden="true" className="mr-2 h-4 w-4" />}
+                    {savingBookPublishingVisibility
+                      ? "Saving..."
+                      : bookPublishingEnabled
+                        ? "Hide publishing section"
+                        : "Show publishing section"}
+                  </Button>
+                </section>
+              )}
               <CatalogPanel
                 kind={activeTab === "books" ? "book" : "software"}
                 items={activeTab === "books" ? bookItems : softwareItems}
@@ -501,6 +586,7 @@ const AdminDashboard = () => {
                 onSave={saveCatalogItem}
                 onDelete={(item) => void deleteCatalogItem(item)}
               />
+              </>
             )}
 
             {activeTab === "payments" && (

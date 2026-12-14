@@ -27,6 +27,21 @@ export type Database = {
         }
         Relationships: []
       }
+      site_settings: {
+        Row: {
+          key: string
+          value: boolean
+        }
+        Insert: {
+          key: string
+          value?: boolean
+        }
+        Update: {
+          key?: string
+          value?: boolean
+        }
+        Relationships: []
+      }
       catalog_items: {
         Row: {
           id: string

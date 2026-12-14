@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { useBookPublishingVisibility } from "@/hooks/useBookPublishingVisibility";
 
 type CatalogBook = Tables<"catalog_items">;
 
@@ -12,15 +13,22 @@ type PublishedBooksSectionProps = {
 };
 
 const PublishedBooksSection = ({ showAllLink = false }: PublishedBooksSectionProps) => {
+  const { enabled, loading: visibilityLoading } = useBookPublishingVisibility();
   const [books, setBooks] = useState<CatalogBook[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
+    if (visibilityLoading || !enabled) {
+      setLoading(false);
+      return;
+    }
+
     let active = true;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10000);
+    setLoading(true);
 
     const loadBooks = async () => {
       const { data, error } = await supabase
@@ -49,7 +57,9 @@ const PublishedBooksSection = ({ showAllLink = false }: PublishedBooksSectionPro
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [retry]);
+  }, [enabled, retry, visibilityLoading]);
+
+  if (visibilityLoading || !enabled) return null;
 
   return (
     <section className="mb-14 sm:mb-20">
