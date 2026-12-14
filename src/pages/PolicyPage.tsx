@@ -31,7 +31,7 @@ const policies: Record<PolicyKey, PolicyContent> = {
       {
         heading: "Service providers and embedded content",
         paragraphs: [
-          "Supabase provides authentication and form infrastructure. Google Maps and Google Fonts may receive technical information such as your IP address and browser details when your device requests them.",
+          "Supabase provides authentication and the website form endpoint. When you submit a contact, quote, consultation, or project inquiry, the details you enter are sent to Fixmation at info@fixmation.online through Resend, our email delivery provider. Google Maps and Google Fonts may receive technical information such as your IP address and browser details when your device requests them.",
           "Our public business domain is fixmation.online. Contact for privacy and account requests is info@fixmation.online.",
         ],
       },

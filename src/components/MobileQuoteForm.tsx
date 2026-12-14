@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -23,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import GlassCard from "@/components/GlassCard";
 import { Smartphone, DollarSign, Calendar, Info, Users, Mail, Building } from 'lucide-react';
+import { submitCustomerInquiry } from "@/lib/submitCustomerInquiry";
 
 const quoteSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -49,17 +51,19 @@ export const MobileQuoteForm = () => {
 
   async function onSubmit(values: z.infer<typeof quoteSchema>) {
     setIsSubmitting(true);
-    console.log("Mobile App Quote Request:", values);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    toast.success("Quote Request Sent!", {
-      description: "Thank you for your interest. We've received your request and will get back to you within 2 business days.",
-    });
-
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      await submitCustomerInquiry("mobile_app_quote", values);
+      toast.success("Quote Request Sent!", {
+        description: "Thank you for your interest. We've received your request and will get back to you within 2 business days.",
+      });
+      form.reset();
+    } catch (error) {
+      toast.error("Quote request failed", {
+        description: error instanceof Error ? error.message : "Please try again or email info@fixmation.online.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -165,13 +169,17 @@ export const MobileQuoteForm = () => {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="<10k">&lt; LKR 10,000</SelectItem>
-                      <SelectItem value="10k-25k">LKR 10,000 - LKR 25,000</SelectItem>
-                      <SelectItem value="25k-50k">LKR 25,000 - LKR 50,000</SelectItem>
-                      <SelectItem value="50k-100k">LKR 50,000 - LKR 100,000</SelectItem>
-                      <SelectItem value=">100k">&gt; LKR 100,000</SelectItem>
+                      <SelectItem value="under-1000-usd">Under USD 1,000</SelectItem>
+                      <SelectItem value="1000-5000-usd">USD 1,000 - 5,000</SelectItem>
+                      <SelectItem value="5000-10000-usd">USD 5,000 - 10,000</SelectItem>
+                      <SelectItem value="10000-25000-usd">USD 10,000 - 25,000</SelectItem>
+                      <SelectItem value="over-25000-usd">Over USD 25,000</SelectItem>
+                      <SelectItem value="discuss">To be discussed</SelectItem>
                     </SelectContent>
                   </Select>
+                  <FormDescription>
+                    Indicative project budget in USD, not a fixed service price. Your final quote depends on the agreed scope.
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}
@@ -203,6 +211,10 @@ export const MobileQuoteForm = () => {
           <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={isSubmitting}>
             {isSubmitting ? "Submitting..." : "Get My Free Quote"}
           </Button>
+          <p className="text-center text-xs leading-5 text-gray-600 dark:text-white/65">
+            Submitting sends your details to info@fixmation.online so we can respond. See our{" "}
+            <a className="font-semibold underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.
+          </p>
         </form>
       </Form>
     </GlassCard>

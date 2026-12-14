@@ -88,3 +88,13 @@ supabase db push
 The migration in `supabase/migrations/` creates the content catalogue, media library, manual payment records, and admin-only row/storage policies. Published software and book listings appear on the public home page. Payment records are for manual invoice tracking only; this project does not integrate an online payment gateway or store card details.
 
 Admin registration checks a server-side Supabase Edge Function secret named `ADMIN_SECRET_KEY`. Choose a strong private value and configure it under **Supabase Dashboard → Edge Functions → Secrets** before using Create Admin. Deploy the `admin-signup` Edge Function after setting the secret. The key is not stored in the repository or available to provide here; never place it in frontend code. Admins sign in from the Admin Login tab at `/auth`.
+
+## Website enquiry emails
+
+Contact, mobile-app quote, enterprise consultation, and IoT inquiry submissions are sent by the `contact-form-submit` Supabase Edge Function to `info@fixmation.online` using Resend. Before deploying the function:
+
+1. Verify the sending domain and sender address with Resend.
+2. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` as Supabase Edge Function secrets. `RESEND_FROM_EMAIL` must be a sender verified by Resend, for example `Fixmation Website <website@fixmation.online>`.
+3. Deploy the function with `supabase functions deploy contact-form-submit`.
+
+The Resend API key is server-side only and must never be added to frontend code. The function validates inquiry types and fields, escapes submitted values in the HTML email, and uses the submitter's address only as the reply-to address.

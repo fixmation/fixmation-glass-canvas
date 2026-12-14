@@ -11,6 +11,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -38,6 +39,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { submitCustomerInquiry } from "@/lib/submitCustomerInquiry";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -57,6 +59,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 export const IoTProjectBooking = () => {
   const [open, setOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   const form = useForm<FormValues>({
@@ -73,14 +76,28 @@ export const IoTProjectBooking = () => {
     },
   });
 
-  const onSubmit = (values: FormValues) => {
-    console.log("IoT Project Inquiry:", values);
-    toast({
-      title: "IoT Project Inquiry Submitted!",
-      description: "We'll contact you within 24 hours to discuss your IoT project requirements.",
-    });
-    setOpen(false);
-    form.reset();
+  const onSubmit = async (values: FormValues) => {
+    setIsSubmitting(true);
+    try {
+      await submitCustomerInquiry("iot_project_inquiry", {
+        ...values,
+        preferredDate: format(values.preferredDate, "PPP"),
+      });
+      toast({
+        title: "IoT Project Inquiry Submitted!",
+        description: "We'll contact you within 24 hours to discuss your IoT project requirements.",
+      });
+      setOpen(false);
+      form.reset();
+    } catch (error) {
+      toast({
+        title: "Inquiry could not be sent",
+        description: error instanceof Error ? error.message : "Please try again or email info@fixmation.online.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -206,14 +223,17 @@ export const IoTProjectBooking = () => {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="under-50k">Under LKR 50,000</SelectItem>
-                        <SelectItem value="50k-200k">LKR 50,000 - 200,000</SelectItem>
-                        <SelectItem value="200k-500k">LKR 200,000 - 500,000</SelectItem>
-                        <SelectItem value="500k-1m">LKR 500,000 - 1,000,000</SelectItem>
-                        <SelectItem value="over-1m">Over LKR 1,000,000</SelectItem>
+                        <SelectItem value="under-1000-usd">Under USD 1,000</SelectItem>
+                        <SelectItem value="1000-5000-usd">USD 1,000 - 5,000</SelectItem>
+                        <SelectItem value="5000-10000-usd">USD 5,000 - 10,000</SelectItem>
+                        <SelectItem value="10000-25000-usd">USD 10,000 - 25,000</SelectItem>
+                        <SelectItem value="over-25000-usd">Over USD 25,000</SelectItem>
                         <SelectItem value="discuss">To be discussed</SelectItem>
                       </SelectContent>
                     </Select>
+                    <FormDescription>
+                      Indicative project budget in USD, not a fixed service price. Your final quote depends on the agreed scope.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -306,6 +326,10 @@ export const IoTProjectBooking = () => {
               )}
             />
 
+            <p className="text-xs leading-5 text-muted-foreground">
+              Submitting sends your details to info@fixmation.online so we can respond. See our{" "}
+              <a className="font-semibold underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.
+            </p>
             <div className="flex justify-end space-x-4">
               <Button
                 type="button"
@@ -314,8 +338,8 @@ export const IoTProjectBooking = () => {
               >
                 Cancel
               </Button>
-              <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
-                Submit Inquiry
+              <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={isSubmitting}>
+                {isSubmitting ? "Sending..." : "Submit Inquiry"}
               </Button>
             </div>
           </form>

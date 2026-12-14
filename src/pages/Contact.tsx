@@ -8,14 +8,13 @@ import { Button } from "@/components/ui/button";
 import PageNavigation from "@/components/PageNavigation";
 import WhatsappFloatButton from "@/components/WhatsappFloatButton";
 import Header from "@/components/Header";
+import { submitCustomerInquiry } from "@/lib/submitCustomerInquiry";
 
 type ContactFormInputs = {
   name: string;
   email: string;
   message: string;
 };
-
-const CONTACT_FN_URL = "https://ozgvpetrufggoiuqpruy.functions.supabase.co/contact-form-submit";
 
 const Contact = () => {
   const {
@@ -27,13 +26,7 @@ const Contact = () => {
 
   const onSubmit = async (data: ContactFormInputs) => {
     try {
-      const res = await fetch(CONTACT_FN_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Failed to send message");
+      await submitCustomerInquiry("contact", data);
 
       toast({
         title: "Message Sent",
@@ -138,6 +131,10 @@ const Contact = () => {
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
+              <p className="text-center text-xs leading-5 text-gray-600 dark:text-white/65">
+                Submitting sends your details to info@fixmation.online so we can respond. See our{" "}
+                <a className="font-semibold underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.
+              </p>
             </form>
           </section>
           <section className="glass p-6 rounded-2xl flex flex-col items-center gap-4 text-center shadow">

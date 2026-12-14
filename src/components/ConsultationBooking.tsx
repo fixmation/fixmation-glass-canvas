@@ -38,6 +38,7 @@ import { z } from "zod";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { submitCustomerInquiry } from "@/lib/submitCustomerInquiry";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -91,10 +92,7 @@ export const ConsultationBooking = () => {
     setIsSubmitting(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      console.log("Consultation booking:", {
+      await submitCustomerInquiry("enterprise_consultation", {
         ...values,
         date: format(values.date, "PPP"),
       });
@@ -109,7 +107,7 @@ export const ConsultationBooking = () => {
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to schedule consultation. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to schedule consultation. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -331,6 +329,10 @@ export const ConsultationBooking = () => {
               )}
             />
 
+            <p className="text-xs leading-5 text-muted-foreground">
+              Submitting sends your details to info@fixmation.online so we can respond. See our{" "}
+              <a className="font-semibold underline underline-offset-2" href="/privacy-policy">Privacy Policy</a>.
+            </p>
             <div className="flex gap-3 pt-4">
               <Button
                 type="button"
