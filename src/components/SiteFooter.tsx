@@ -21,6 +21,7 @@ const policyLinks = [
   { label: "Privacy policy", to: "/privacy-policy" },
   { label: "Terms of use", to: "/terms-of-use" },
   { label: "Payment policy", to: "/payment-policy" },
+  { label: "Refund policy", to: "/refund-policy" },
 ];
 
 export const MobileMenuFooter = () => {
@@ -62,7 +63,7 @@ export const MobileMenuFooter = () => {
       <a href="tel:+94715883884">+94 715 883 884</a>
       <span className="flex items-start gap-1">
         <MapPin aria-hidden="true" className="mt-0.5 h-3 w-3 shrink-0" />
-        32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
+        190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
       </span>
     </address>
     <div className="mt-4 border-t border-slate-200 pt-3 text-center leading-5 dark:border-slate-800">
@@ -70,6 +71,7 @@ export const MobileMenuFooter = () => {
         2025 - {new Date().getFullYear()} Fixmation (Pvt) Ltd. All rights reserved.
       </p>
       <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-500">Reg No: PV00380185</p>
+      <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-500">D&amp;B D-U-N-S: 33-715-0934</p>
     </div>
   </div>
   );
@@ -111,7 +113,7 @@ const SiteFooter = () => {
             </a>
             <span className="flex items-start gap-2">
               <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-              32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
+              190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
             </span>
           </address>
         </div>
@@ -168,6 +170,7 @@ const SiteFooter = () => {
           2025 - {new Date().getFullYear()} Fixmation (Pvt) Ltd. All rights reserved.
         </p>
         <p className="mt-1 text-[10px] text-slate-500">Reg No: PV00380185</p>
+        <p className="mt-1 text-[10px] text-slate-500">D&amp;B D-U-N-S: 33-715-0934</p>
       </div>
     </div>
   </footer>

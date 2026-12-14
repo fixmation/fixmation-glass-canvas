@@ -54,6 +54,7 @@ const App = () => (
               <Route path="/privacy-policy" element={<PolicyPage policy="privacy" />} />
               <Route path="/terms-of-use" element={<PolicyPage policy="terms" />} />
               <Route path="/payment-policy" element={<PolicyPage policy="payment" />} />
+              <Route path="/refund-policy" element={<PolicyPage policy="refund" />} />
               <Route element={<ProtectedRoute requireAdmin />}>
                 <Route path="/admin" element={<AdminDashboard />} />
               </Route>

@@ -141,6 +141,27 @@ const Contact = () => {
             </form>
           </section>
           <section className="glass p-6 rounded-2xl flex flex-col items-center gap-4 text-center shadow">
+            <div className="w-full max-w-xl rounded-2xl border border-white/50 bg-white/40 p-5 text-center dark:border-white/10 dark:bg-slate-950/20">
+              <h2 className="text-lg font-semibold text-gray-950 dark:text-white">Official company information</h2>
+              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2 sm:text-left">
+                <div>
+                  <dt className="font-semibold text-gray-700 dark:text-slate-300">Legal entity</dt>
+                  <dd className="mt-1 text-gray-900 dark:text-white">Fixmation (Pvt) Ltd.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-gray-700 dark:text-slate-300">Registration number</dt>
+                  <dd className="mt-1 text-gray-900 dark:text-white">PV00380185</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-gray-700 dark:text-slate-300">D&amp;B D-U-N-S</dt>
+                  <dd className="mt-1 text-gray-900 dark:text-white">33-715-0934</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-gray-700 dark:text-slate-300">Business domain</dt>
+                  <dd className="mt-1 text-gray-900 dark:text-white">fixmation.online</dd>
+                </div>
+              </dl>
+            </div>
             <div className="flex items-center gap-2">
               <Mail className="w-6 h-6 text-blue-500 dark:text-blue-400" />
               <a className="text-gray-900 dark:text-white font-medium" href="mailto:info@fixmation.online">info@fixmation.online</a>
@@ -150,13 +171,13 @@ const Contact = () => {
               <span className="text-gray-900 dark:text-white font-medium">+94 715 883 884</span>
             </div>
             <div className="text-gray-800 dark:text-white/85 font-normal">
-              32 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
+              190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka
             </div>
             <div className="flex justify-center w-full mt-2">
               <iframe
-                title="Google Maps location for Fixmation at 32 Mannar Road, Puttalam"
+                title="Google Maps location for Fixmation at 190 Mannar Road, Puttalam"
                 className="rounded-xl border-none w-full h-52 md:h-44"
-                src="https://maps.google.com/maps?width=400&amp;height=200&amp;hl=en&amp;q=32%20Mannar%20Road%2C%20Puttalam%2061300%2C%20Northwestern%20Province%2C%20Sri%20Lanka&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                src="https://maps.google.com/maps?width=400&amp;height=200&amp;hl=en&amp;q=190%20Mannar%20Road%2C%20Puttalam%2061300%2C%20Northwestern%20Province%2C%20Sri%20Lanka&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
                 allowFullScreen
                 loading="lazy"
               />
