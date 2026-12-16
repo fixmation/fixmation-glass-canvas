@@ -14,7 +14,7 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-violet-100/80 to-rose-100/70 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
       <Header />
       <main className="mx-auto flex min-h-[70vh] max-w-4xl items-center justify-center px-4 py-16">
         <section className="glass w-full rounded-3xl border border-white/40 p-10 text-center shadow-xl dark:border-white/10">

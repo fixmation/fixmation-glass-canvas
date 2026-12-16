@@ -35,7 +35,7 @@ const processSteps = [
 
 const MobileProject = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950 transition-colors duration-700">
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-violet-100/80 to-rose-100/70 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950 transition-colors duration-700">
       <Header />
       <main className="max-w-6xl mx-auto px-4 py-12">
         <PageNavigation

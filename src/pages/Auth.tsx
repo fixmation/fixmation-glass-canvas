@@ -22,7 +22,7 @@ const Auth = () => {
   }, [session, userRole, loading, navigate]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
+    <div className="min-h-screen bg-gradient-to-br from-sky-100 via-violet-100/80 to-rose-100/70 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="mb-8 text-center">

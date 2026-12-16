@@ -76,7 +76,7 @@ const processSteps = [
 ];
 
 const Index = () => (
-  <div className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 text-slate-900 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950 dark:text-slate-100">
+  <div className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-sky-100 via-violet-100/80 to-rose-100/70 text-slate-900 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950 dark:text-slate-100">
     <Header />
     <main>
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem]">

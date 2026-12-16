@@ -22,7 +22,7 @@ const publishingSteps = [
 ];
 
 const BookPublishing = () => (
-  <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50/80 to-purple-100/60 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
+  <div className="min-h-screen bg-gradient-to-br from-sky-100 via-violet-100/80 to-rose-100/70 dark:from-slate-900 dark:via-purple-900/50 dark:to-indigo-950">
     <Header />
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
       <section className="glass mb-14 rounded-3xl border border-white/40 p-6 shadow-2xl sm:p-10 lg:p-14 dark:border-white/10">
