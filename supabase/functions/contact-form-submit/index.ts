@@ -28,6 +28,11 @@ const inquiryDefinitions = {
     fields: ["name", "email", "phone", "company", "projectType", "budget", "timeline", "preferredDate", "message"],
     required: ["name", "email", "phone", "projectType", "budget", "timeline", "preferredDate", "message"],
   },
+  web_application_quote: {
+    title: "Web application quote request",
+    fields: ["name", "email", "company", "description", "budget", "timeline"],
+    required: ["name", "email", "description", "budget", "timeline"],
+  },
 } as const;
 
 type InquiryType = keyof typeof inquiryDefinitions;

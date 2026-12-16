@@ -13,44 +13,69 @@ const policies: Record<PolicyKey, PolicyContent> = {
   privacy: {
     title: "Privacy Policy",
     summary:
-      "This notice explains how Fixmation (Pvt) Ltd collects, uses, shares, retains, and protects personal information when you use our website or contact us.",
+      "This Privacy Policy describes how Fixmation (Pvt) Ltd handles personal information when you visit our website, create an account, or enquire about our products and services.",
     sections: [
       {
-        heading: "Information you provide",
+        heading: "Who we are and who this policy covers",
         paragraphs: [
-          "The contact form requests your name, email address, and message. Account registration and sign-in may process your email address, password, authentication identifiers, and session information.",
-          "Do not submit payment-card data, passwords, government identification, or other sensitive information through a general website form.",
+          "Fixmation (Pvt) Ltd. is a Sri Lankan company. For privacy questions or requests, contact info@fixmation.online or write to 190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka. This policy applies to information collected through fixmation.online and its public enquiry and account features.",
+          "This policy does not replace a project agreement, product-specific notice, or the privacy notice of a third-party service you choose to use.",
         ],
       },
       {
-        heading: "How information is used",
+        heading: "Information we collect",
         paragraphs: [
-          "We use personal information to provide account and website features, respond to enquiries, deliver agreed services, maintain records, prevent misuse, and meet legal or regulatory obligations.",
+          "When you submit a contact, consultation, mobile-app, web-application, or IoT enquiry, we collect the information requested in that form. Depending on the form, this may include your name, email address, telephone number, company, project description, requested dates or times, estimated budget, and timeline.",
+          "If you register or sign in, our authentication provider processes your email address, password credentials, account identifiers, and session data. The website does not receive or store your plain-text password.",
+          "Our hosting, authentication, and security services may process technical data needed to deliver and protect the website, such as IP address, browser and device information, request timestamps, and diagnostic logs. The website also loads Google Fonts and may display Google Maps content; those services can receive technical data from your browser when loaded.",
+          "Do not send payment-card details, security codes, account passwords, government identifiers, or sensitive personal information in a general enquiry form or ordinary email.",
         ],
       },
       {
-        heading: "Service providers and embedded content",
+        heading: "How we use information",
         paragraphs: [
-          "Supabase provides authentication and the website form endpoint. When you submit a contact, quote, consultation, or project inquiry, the details you enter are sent to Fixmation at info@fixmation.online through Resend, our email delivery provider. Google Maps and Google Fonts may receive technical information such as your IP address and browser details when your device requests them.",
-          "Our public business domain is fixmation.online. Contact for privacy and account requests is info@fixmation.online.",
+          "We use information to respond to enquiries, prepare and administer quotations, provide requested services, manage accounts, communicate about a project, maintain business and transaction records, protect the website, investigate misuse, and meet legal obligations.",
+          "We do not use enquiry details for unrelated promotional email campaigns. If we introduce marketing communications, we will provide an appropriate choice and update this policy.",
         ],
       },
       {
-        heading: "Browser storage and retention",
+        heading: "How information is shared",
         paragraphs: [
-          "The site stores your display-theme preference and the authentication service may store session information in browser storage. If analytics, advertising, or additional cookies are introduced, this notice will be updated before their activation.",
+          "Form submissions are processed through Supabase and delivered to Fixmation at info@fixmation.online using Resend. Supabase also provides the website's authentication and database services. We may share information with hosting, communications, professional, or other service providers only as needed to operate the website, deliver a requested service, or support our business.",
+          "Google Fonts and Google Maps are third-party services. If your browser loads those resources, Google may process technical information under Google's own terms and privacy notice. We do not control the independent privacy practices of third parties.",
+          "We may disclose information where reasonably necessary to comply with law, respond to valid legal process, protect people or property, prevent fraud or abuse, or establish or defend legal claims. We do not sell personal information.",
         ],
       },
       {
-        heading: "Your choices and contacting us",
+        heading: "International processing",
         paragraphs: [
-          "You may request access, correction, deletion, restriction, or a copy of personal information by emailing info@fixmation.online. If you use an account, you may also request account deletion through the company contact address. We will verify the request and respond within any applicable legal timeframe.",
+          "Our service providers may process information in countries other than the country where you are located. Where required by applicable law, we take steps intended to provide an appropriate level of protection for such transfers.",
         ],
       },
       {
-        heading: "Updates",
+        heading: "Retention and security",
         paragraphs: [
-          "We review and update this notice when services or data practices materially change. Changes will be published on this page with a revised effective date.",
+          "We keep personal information only for as long as reasonably necessary for the purposes described in this policy, including responding to you, performing an agreement, maintaining business records, resolving disputes, and meeting legal requirements. Retention periods depend on the type of information and the reason it was collected.",
+          "We use access controls and other administrative and technical safeguards appropriate to the information we handle. No website, email transmission, or storage system can be guaranteed completely secure; please use care when sending information online.",
+        ],
+      },
+      {
+        heading: "Your choices and privacy requests",
+        paragraphs: [
+          "Depending on where you live and the law that applies, you may be entitled to request access to, correction of, deletion of, or a copy of your personal information, or to object to or restrict certain processing. You may also ask us to close an account. We may need to verify your identity and may retain information where the law requires or permits it.",
+          "Email privacy requests to info@fixmation.online and describe the information or account concerned. We will respond within the time required by applicable law. You may also have the right to contact the relevant data-protection authority.",
+        ],
+      },
+      {
+        heading: "Children",
+        paragraphs: [
+          "Our website is intended for businesses and general audiences, not for children to create accounts or submit personal information. If you believe a child has provided personal information to us, contact info@fixmation.online so we can review the request.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        paragraphs: [
+          "We may update this policy when our services, technology, or legal obligations change. The revised version and effective date will be posted on this page.",
         ],
       },
     ],
@@ -58,44 +83,67 @@ const policies: Record<PolicyKey, PolicyContent> = {
   terms: {
     title: "Terms of Use",
     summary:
-      "These terms cover general use of the Fixmation website. Project-specific commitments are governed by a separate written quotation or agreement.",
+      "These Terms of Use govern access to fixmation.online. A separate written quotation, order, or signed agreement governs any product purchase or project engagement where it sets out more specific terms.",
     sections: [
       {
-        heading: "Using this website",
+        heading: "Acceptance and permitted use",
         paragraphs: [
-          "You may use this website to learn about Fixmation's services and contact the company. Use it lawfully, do not attempt to disrupt or gain unauthorized access to its systems, and do not submit information you are not entitled to share.",
-          "Website content is general information. Product descriptions, sample prices, and service details may change and should be confirmed with Fixmation before you rely on them.",
+          "By using this website, you agree to these terms. You may use it to learn about Fixmation and make legitimate enquiries. You must comply with applicable law and must not interfere with the website, attempt unauthorized access, introduce malicious code, misuse forms, or submit content you do not have the right to provide.",
+          "You are responsible for the accuracy of information you submit and for keeping your account credentials confidential. Notify us promptly at info@fixmation.online if you suspect unauthorized use of your account.",
         ],
       },
       {
-        heading: "Quotes and project agreements",
+        heading: "Website information and enquiries",
         paragraphs: [
-          "Sending an enquiry does not by itself create a service contract or guarantee that a project will be accepted. Project scope, deliverables, timelines, fees, ownership, support, and acceptance criteria should be agreed in a written quotation or contract signed by the relevant parties.",
+          "Website descriptions are provided for general information and may change. Unless a published offer expressly says otherwise, a service description or enquiry form is not an offer to enter a contract. Submitting an enquiry does not guarantee acceptance, availability, a particular result, or a project start date.",
+          "A quotation is valid for the period stated in it. The parties become bound to a project or purchase only when they accept the applicable written quotation, order, or agreement in the manner stated in that document.",
+        ],
+      },
+      {
+        heading: "Project scope, fees, and customer responsibilities",
+        paragraphs: [
+          "The applicable written agreement should identify the scope, deliverables, milestones, schedule, fees, currency, taxes, payment terms, acceptance process, change requests, support, and any third-party costs. Work outside the agreed scope may require a written change and additional fees.",
+          "You must provide accurate requirements, timely decisions, necessary access, content, approvals, and cooperation. Delays caused by missing information, approvals, or access may affect delivery dates and costs as provided in the project agreement.",
         ],
       },
       {
         heading: "Intellectual property",
         paragraphs: [
-          "Unless stated otherwise, the website's text, branding, and design are owned by or used with permission by Fixmation. You may not reproduce or commercially exploit website materials without prior permission, except where applicable law allows.",
+          "The website and its content, branding, graphics, and software are owned by Fixmation or its licensors and are protected by applicable intellectual-property laws. You may view and use the website for its intended purpose, but may not copy, modify, distribute, or commercially exploit its content without permission, except where the law permits.",
+          "Ownership and licensing of project deliverables, customer materials, pre-existing tools, open-source components, and third-party products are governed by the applicable project agreement and the relevant third-party licences. Unless that agreement expressly transfers rights, Fixmation retains rights in its pre-existing materials and reusable tools.",
         ],
       },
       {
-        heading: "Availability and third-party services",
+        heading: "Confidentiality and customer materials",
         paragraphs: [
-          "The website and external services may be changed, interrupted, or unavailable. Third-party services and links are governed by their own terms and privacy notices; Fixmation should identify any service-specific terms that apply to customer projects.",
+          "Do not submit confidential or sensitive material through a public enquiry form unless it is necessary and you are authorized to share it. Any confidentiality obligations for a project should be agreed in writing. You retain responsibility for ensuring that materials you provide may lawfully be used for the requested work.",
         ],
       },
       {
-        heading: "Liability and governing terms",
+        heading: "Third-party services and availability",
         paragraphs: [
-          "To the maximum extent permitted by law, Fixmation is not responsible for indirect or consequential loss arising from use of the website or a third-party service. These terms do not exclude rights that cannot lawfully be excluded.",
-          "Governing law and dispute resolution for a project are those stated in the applicable written agreement. Otherwise, applicable law in Sri Lanka may apply.",
+          "The website may link to or rely on third-party websites, software, hosting, or other services. Those services are governed by their own terms, and Fixmation is not responsible for independent third-party content or services.",
+          "We may update, suspend, or discontinue website features. We do not guarantee uninterrupted or error-free access. Project service levels, maintenance, support, and warranties apply only when stated in the applicable written agreement.",
+        ],
+      },
+      {
+        heading: "Disclaimers and liability",
+        paragraphs: [
+          "The website is provided on an \"as available\" basis. To the extent permitted by law, Fixmation disclaims warranties that cannot be established from the website information alone. Nothing in these terms excludes a warranty or right that applicable law does not allow us to exclude.",
+          "To the extent permitted by law, Fixmation is not liable for indirect, incidental, special, or consequential loss arising from use of the website. Liability for a purchased product or contracted service is governed by the applicable written agreement and mandatory legal rights.",
+        ],
+      },
+      {
+        heading: "Suspension, changes, and governing law",
+        paragraphs: [
+          "We may restrict or suspend access where reasonably necessary to protect the website, users, or our systems, investigate suspected misuse, or comply with law. We may revise these terms by posting an updated version and effective date. Continued use after the revised terms take effect constitutes acceptance to the extent permitted by law.",
+          "These website terms are governed by the laws of Sri Lanka, subject to any mandatory consumer-protection laws that apply to you. Project-specific dispute-resolution terms, if agreed in writing, apply to that project.",
         ],
       },
       {
         heading: "Contact",
         paragraphs: [
-          "Questions about these terms can be sent to info@fixmation.online. These website terms do not replace a project-specific agreement.",
+          "Questions about these terms can be sent to info@fixmation.online or mailed to Fixmation (Pvt) Ltd., 190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka.",
         ],
       },
     ],
@@ -103,37 +151,46 @@ const policies: Record<PolicyKey, PolicyContent> = {
   payment: {
     title: "Payment Policy",
     summary:
-      "This policy explains how payments for services and products offered by Fixmation are confirmed. The website does not currently process card or checkout payments.",
+      "This policy explains how Fixmation quotes, invoices, and confirms payments for products and services. The website currently provides enquiry forms and does not itself collect card payments or operate an online checkout.",
     sections: [
       {
-        heading: "Website payments",
+        heading: "Current payment methods",
         paragraphs: [
-          "No payment is collected through this website at present. Listings and displayed totals are informational unless a written quotation or invoice identifies otherwise.",
+          "Do not enter payment details into website enquiry forms. At present, payment instructions are provided through a written quotation or invoice. Only use payment methods and account details shown on a verified document issued by Fixmation.",
+          "If an online checkout or external payment provider is introduced, the checkout will identify the applicable product, amount, currency, billing frequency (if recurring), taxes, and provider terms before you authorize payment. This policy will be updated to describe the live payment flow.",
         ],
       },
       {
-        heading: "Project fees and payment schedules",
+        heading: "Quotes, prices, and taxes",
         paragraphs: [
-          "For software, hardware, installation, or other services, the applicable fee, currency, payment method, deposit, milestones, due dates, and any expenses should be stated in a written quotation or contract and confirmed by both parties before work begins.",
+          "Unless an offer states otherwise, service pricing is confirmed in a written quotation after the requested scope has been reviewed. The quotation or order should state the price, currency, applicable taxes or duties, included work or items, any exclusions, and its validity period.",
+          "A project quotation may specify an advance payment, milestone payments, recurring charges, approved expenses, or other instalments. No additional fee or scope change is payable unless it has been disclosed and agreed in writing or is otherwise required by law.",
         ],
       },
       {
-        heading: "Invoices and payment confirmation",
+        heading: "Invoices, due dates, and payment confirmation",
         paragraphs: [
-          "Use only payment instructions provided on a verified quotation or invoice from Fixmation. If bank details or payment instructions change, confirm them with the company through a known contact channel before sending funds. A payment is considered received only when confirmed by the company.",
+          "Invoices identify the amount due, currency, reference, payment instructions, and due date. A payment is treated as received when it has cleared into the designated account or the payment provider confirms it, as applicable. We will provide or confirm a receipt or payment record where appropriate.",
+          "To reduce payment fraud, independently verify any unexpected change to bank details or payment instructions using a contact method already known to you. Do not rely solely on a reply to an email requesting a change of account.",
         ],
       },
       {
-        heading: "Cancellations, refunds, and disputes",
+        heading: "Late or disputed payments",
         paragraphs: [
-          "Cancellations, refunds, chargebacks, and custom-delivery exceptions are governed by the Refund Policy and the applicable written quotation or sales agreement.",
-          "No refund is guaranteed until Fixmation confirms eligibility and processes the return or refund under the applicable terms.",
+          "If you believe an invoice is incorrect, contact info@fixmation.online with the invoice reference and details before the due date where reasonably possible. Any late-payment charges or work pauses apply only where stated in the written agreement and permitted by law.",
+          "For a card or online payment made through a third-party provider, that provider may also apply its payment, dispute, and processing rules. Contact Fixmation promptly if a charge is not recognized.",
+        ],
+      },
+      {
+        heading: "Cancellations and refunds",
+        paragraphs: [
+          "Cancellations, returns, and refunds are handled under the Refund Policy, the applicable written quotation or order, and any mandatory rights under applicable law. A project agreement may set out cancellation charges or payment for work completed up to cancellation.",
         ],
       },
       {
         heading: "Contact",
         paragraphs: [
-          "For a payment or invoice question, contact info@fixmation.online and include the relevant quote or invoice reference. Do not send full card numbers, security codes, passwords, or other payment credentials by email or through a website enquiry form.",
+          "For a payment or invoice question, contact info@fixmation.online and include the relevant invoice or quotation reference. Never send full card numbers, security codes, passwords, or payment credentials by email.",
         ],
       },
     ],
@@ -141,33 +198,47 @@ const policies: Record<PolicyKey, PolicyContent> = {
   refund: {
     title: "Refund Policy",
     summary:
-      "This policy defines the refund request process for eligible Fixmation products and services.",
+      "This policy explains how Fixmation reviews cancellation, return, and refund requests for products and services. Your written quotation, order, or project agreement may provide additional product- or service-specific terms.",
     sections: [
       {
-        heading: "Before purchase",
+        heading: "Before you place an order",
         paragraphs: [
-          "Confirm scope, deliverables, price, currency, taxes, delivery method, project timing, and any non-refundable work in the written quotation or invoice before paying.",
-          "For digital work, software customisation, training, installation, booking fees, third-party licences, and completed custom work, any applicable refund, rescheduling, or cancellation terms must be stated in the relevant agreement.",
+          "Review the description, scope, deliverables, price, currency, taxes or duties, delivery method, schedule, and cancellation terms in the quotation, order, or checkout before payment. Ask us to clarify anything that is unclear before you authorize a payment.",
+          "Any charge that is non-refundable, including a disclosed booking fee, third-party licence cost, or completed milestone, must be identified in the applicable terms before you pay and remains subject to mandatory rights under applicable law.",
         ],
       },
       {
-        heading: "Request process",
+        heading: "Services and custom work",
         paragraphs: [
-          "Submit a refund request to info@fixmation.online within the period stated in your invoice or quotation, including the invoice number, purchase date, customer details, item or service, and reason.",
-          "We may require the original payment evidence and information necessary to verify the transaction. Do not send card numbers, CVV codes, passwords, or other sensitive payment credentials.",
+          "For a project or custom service, cancellation and refund amounts depend on the signed agreement, the stage of work, deliverables already provided, approved expenses, and any applicable law. We may deduct only amounts that were agreed or are otherwise legally recoverable. Work completed or accepted before cancellation may remain payable as stated in the agreement.",
+          "If Fixmation cannot deliver an agreed material part of a service, contact us so we can review the issue and the remedies available under the agreement and applicable law.",
         ],
       },
       {
-        heading: "Review and eligibility",
+        heading: "Physical products and digital items",
         paragraphs: [
-          "Refund eligibility is assessed on the agreed contract, the nature of the product or service, any work already performed or delivered, applicable consumer law, and third-party supplier or licensing restrictions.",
-          "If approved, the refund is returned to the original payment method or by an alternative method agreed with the customer, less only authorised deductions. Processing times vary by payment provider and bank.",
+          "For physical products, contact us before returning an item and keep it in the condition required by the applicable order terms. Return shipping, inspection, replacement, and refund arrangements will be explained for that order. This policy does not limit remedies for defective, damaged, or incorrectly supplied goods that are available under applicable law.",
+          "For digital products, software, licences, or subscriptions, the product or checkout terms will state any cancellation or refund conditions. Where access or delivery has begun, eligibility may depend on the product terms and applicable law; statutory rights are not waived by this policy.",
         ],
       },
       {
-        heading: "Disputes",
+        heading: "How to request a refund",
         paragraphs: [
-          "We encourage customers to contact Fixmation before initiating a chargeback so an incorrect or incomplete payment record can be resolved promptly.",
+          "Email info@fixmation.online with the order, invoice, or project reference; the purchase date; the product or service; the amount and currency; and the reason for the request. Include relevant correspondence or proof of payment if available. Do not include full card numbers, CVV codes, passwords, or other payment credentials.",
+          "We will review the request against the applicable order terms and law and contact you if more information is needed. If a refund is approved, it will normally be sent to the original payment method where available. Payment-provider and bank processing times are outside our control.",
+        ],
+      },
+      {
+        heading: "Payment disputes and statutory rights",
+        paragraphs: [
+          "If you have a concern about a charge, please contact Fixmation so we can investigate and try to resolve it. You remain free to use any dispute or consumer-protection rights available to you under applicable law or the payment provider's rules.",
+          "Nothing in this policy removes a right to a refund, repair, replacement, cancellation, or other remedy that cannot lawfully be excluded.",
+        ],
+      },
+      {
+        heading: "Contact",
+        paragraphs: [
+          "Refund and cancellation requests: info@fixmation.online. Please include your order or invoice reference so we can identify the transaction.",
         ],
       },
     ],
@@ -194,12 +265,8 @@ const PolicyPage = ({ policy }: PolicyPageProps) => {
           </h1>
           <p className="mt-4 max-w-3xl leading-7 text-slate-700 dark:text-slate-300">{content.summary}</p>
 
-          <aside className="mt-7 rounded-xl border border-amber-300/70 bg-amber-100/60 p-4 text-sm leading-6 text-amber-950 dark:border-amber-200/20 dark:bg-amber-200/10 dark:text-amber-100">
-            This policy should be reviewed by qualified legal counsel for each jurisdiction and transaction where Fixmation operates. Platform-specific submission rules may require additional disclosures.
-          </aside>
-
           <div className="mt-7 space-y-1 text-sm text-slate-500 dark:text-slate-400">
-            <p>Effective date: 14 December 2026</p>
+            <p>Effective date: 16 December 2026</p>
             <p>Fixmation (Pvt) Ltd. — Reg No: PV00380185 — D&amp;B D-U-N-S: 33-715-0934</p>
             <p>190 Mannar Road, Puttalam 61300, Northwestern Province, Sri Lanka</p>
           </div>

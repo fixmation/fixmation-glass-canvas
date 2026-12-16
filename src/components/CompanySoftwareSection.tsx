@@ -56,8 +56,13 @@ const CompanySoftwareSection = () => {
         return;
       }
 
+      if (!data?.length) {
+        setItems(initialItems);
+        return;
+      }
+
       setItems(
-        (data ?? []).map((item) => ({
+        data.map((item) => ({
           name: item.title,
           description: item.description,
           icon: icons[item.icon_key] ?? Globe2,

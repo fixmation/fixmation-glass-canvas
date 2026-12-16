@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import PageNavigation from "@/components/PageNavigation";
 import { Globe, Zap, Shield, Users, Code, Smartphone } from "lucide-react";
 import GlassCard from "@/components/GlassCard";
+import { WebApplicationQuoteForm } from "@/components/WebApplicationQuoteForm";
 
 const features = [
   {
@@ -141,10 +142,14 @@ const WebApplications = () => {
               <p className="text-xl text-gray-700 dark:text-white/80 mb-6">
                 Let's discuss how we can bring your web application vision to life.
               </p>
-              <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+              <a href="#web-app-quote" className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                 Get Started Today
-              </button>
+              </a>
             </GlassCard>
+          </section>
+
+          <section id="web-app-quote" className="mb-12 scroll-mt-24">
+            <WebApplicationQuoteForm />
           </section>
         </main>
       </div>

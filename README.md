@@ -91,10 +91,14 @@ Admin registration checks a server-side Supabase Edge Function secret named `ADM
 
 ## Website enquiry emails
 
-Contact, mobile-app quote, enterprise consultation, and IoT inquiry submissions are sent by the `contact-form-submit` Supabase Edge Function to `info@fixmation.online` using Resend. Before deploying the function:
+Contact, web-application and mobile-app quote, enterprise consultation, and IoT inquiry submissions are sent by the `contact-form-submit` Supabase Edge Function to `info@fixmation.online` using Resend. Before deploying the function:
 
 1. Verify the sending domain and sender address with Resend.
 2. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` as Supabase Edge Function secrets. `RESEND_FROM_EMAIL` must be a sender verified by Resend, for example `Fixmation Website <website@fixmation.online>`.
 3. Deploy the function with `supabase functions deploy contact-form-submit`.
 
 The Resend API key is server-side only and must never be added to frontend code. The function validates inquiry types and fields, escapes submitted values in the HTML email, and uses the submitter's address only as the reply-to address.
+
+The frontend Supabase URL and publishable/anon key are configured at build time with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Set both to the same active Supabase project that hosts the Edge Function and Resend integration in the deployment environment. See `.env.example` for the variable names. Never use a service-role key in the frontend.
+
+The public inquiry function has JWT verification disabled in `supabase/config.toml`, so signed-out visitors can submit requests. Its own input validation and fixed recipient remain enforced. Deploy it to the linked project with `supabase functions deploy contact-form-submit`.
